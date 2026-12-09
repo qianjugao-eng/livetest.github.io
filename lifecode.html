@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>你是几号人？· 生命数字测算</title>
+<meta name="description" content="只需要一个阳历生日，把它所有数字拆开相加，一直加到个位数，得到你的生命数字。原创趣味自评，不构成专业诊断。">
+<style>
+/* 思源黑体数字子集（内嵌，离线可用） */
+@font-face{
+  font-family:"Siyuan Digits";font-style:normal;font-weight:400;font-display:swap;
+  src:url(data:font/woff2;base64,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) format("woff2");
+}
+@font-face{
+  font-family:"Siyuan Digits";font-style:normal;font-weight:700;font-display:swap;
+  src:url(data:font/woff2;base64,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) format("woff2");
+}
+:root{
+  --bg:#080C17;
+  --bg-2:#0D1222;
+  --card:rgba(255,255,255,.042);
+  --card-2:rgba(255,255,255,.026);
+  --line:rgba(227,184,115,.18);
+  --line-2:rgba(255,255,255,.075);
+  --gold:#E3B873;
+  --gold-2:#F7E3B6;
+  --gold-3:#C79A55;
+  --ink:#EDE8DE;
+  --dim:#9AA3BC;
+  --dim-2:#6C7590;
+  --blue:#7E8CC8;
+  --ok:#7FC09C;
+  --warn:#DC8E7C;
+  /* 思源黑体优先，回退系统黑体 */
+  --serif:"Siyuan Digits","Source Han Sans SC","Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  --sans:"Siyuan Digits","Source Han Sans SC","Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  --num:"Siyuan Digits","Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:500;
+  -webkit-font-smoothing:antialiased;line-height:1.6;
+  min-height:100vh;position:relative;overflow-x:hidden;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+/* 星空底 */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 78% -12%,rgba(126,140,200,.20),transparent 62%),
+    radial-gradient(760px 560px at 12% 6%,rgba(227,184,115,.10),transparent 60%),
+    radial-gradient(1000px 700px at 50% 118%,rgba(126,140,200,.14),transparent 66%),
+    linear-gradient(180deg,#0A0F1D 0%,#080C17 48%,#0A0E1B 100%);
+}
+/* 数字网格纹 */
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(circle at 50% 22%,#000 0%,transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 50% 22%,#000 0%,transparent 78%);
+}
+.wrap{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:0 22px}
+
+/* ============ 页面切换 ============ */
+.page{display:none;animation:fade .5s ease both}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ============ 通用 ============ */
+.kicker{font-size:12px;letter-spacing:.34em;color:var(--gold-3);font-weight:600;text-transform:uppercase}
+.btn{
+  font-family:inherit;font-size:15.5px;font-weight:600;border:none;cursor:pointer;
+  border-radius:14px;padding:15px 30px;transition:transform .18s ease,box-shadow .22s ease,opacity .2s;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn:active{transform:scale(.975)}
+.btn-primary{
+  background:linear-gradient(135deg,#F6DCA6 0%,#E3B873 52%,#C99A54 100%);
+  color:#20180B;box-shadow:0 12px 30px rgba(210,160,89,.26),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.btn-primary:hover{box-shadow:0 16px 38px rgba(210,160,89,.34)}
+.btn-ghost{
+  background:rgba(255,255,255,.045);color:var(--dim);
+  border:1px solid var(--line-2);
+}
+.btn-ghost:hover{color:var(--ink);border-color:rgba(227,184,115,.38);background:rgba(255,255,255,.07)}
+.btn:disabled{opacity:.34;cursor:not-allowed;transform:none}
+.btn:disabled:hover{box-shadow:none}
+
+/* ============ 首页 ============ */
+#page-home{padding:52px 0 60px}
+.hero{text-align:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;padding:7px 16px 7px 12px;border-radius:99px;
+  border:1px solid var(--line);background:rgba(227,184,115,.055);
+  font-size:11.5px;letter-spacing:.2em;color:var(--gold);font-weight:600;
+}
+.hero-badge i{width:5px;height:5px;border-radius:50%;background:var(--gold);display:block;box-shadow:0 0 8px var(--gold)}
+.hero-title{
+  font-family:var(--serif);font-size:clamp(41px,7.8vw,68px);line-height:1.22;
+  font-weight:700;letter-spacing:.02em;margin:22px 0 0;color:#F4EFE4;
+}
+.hero-title em{
+  font-style:normal;
+  background:linear-gradient(120deg,#F7E3B6,#E3B873 45%,#B98F4C);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{
+  font-size:16px;color:var(--dim);margin:20px auto 0;max-width:480px;line-height:1.85;
+}
+.hero-art{margin:26px auto 2px;max-width:340px;width:100%}
+.hero-art svg{width:100%;height:auto;display:block}
+
+/* 示例演算 */
+.demo{
+  margin:26px auto 0;max-width:560px;background:var(--card);border:1px solid var(--line-2);
+  border-radius:18px;padding:20px 22px;text-align:left;position:relative;overflow:hidden;
+}
+.demo::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,transparent,var(--gold),transparent);opacity:.7;
+}
+.demo-h{font-size:11px;letter-spacing:.24em;color:var(--gold-3);font-weight:600;margin-bottom:13px}
+.demo-line{
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  font-family:var(--num);font-variant-numeric:tabular-nums;font-size:15.5px;color:var(--dim);font-weight:500;word-spacing:.1em;
+  padding:5px 0;
+}
+.demo-line b{color:var(--gold);font-weight:600}
+.demo-line .lbl{font-family:var(--sans);font-size:12px;color:var(--dim-2);min-width:66px;letter-spacing:.04em}
+.demo-line .val{color:#E6DFD1}
+.demo-final{color:var(--gold-2);font-weight:700}
+
+.feats{display:flex;justify-content:center;gap:0;margin:34px auto 0;max-width:520px}
+.feat{flex:1;text-align:center;padding:0 8px;position:relative}
+.feat+.feat::before{
+  content:"";position:absolute;left:0;top:14%;bottom:14%;width:1px;background:var(--line-2);
+}
+.feat-n{font-family:var(--serif);font-size:31px;font-weight:700;color:var(--gold);line-height:1}
+.feat-l{font-size:11.5px;color:var(--dim-2);margin-top:8px;letter-spacing:.1em}
+
+.hero-cta{margin-top:36px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.hero-cta .btn-primary{min-width:230px;font-size:16.5px;letter-spacing:.06em}
+.hero-cta small{font-size:12px;color:var(--dim-2);letter-spacing:.04em}
+
+.disclaim{
+  margin:36px auto 0;max-width:600px;font-size:11.5px;line-height:1.9;color:var(--dim-2);
+  border-top:1px solid var(--line-2);padding-top:18px;text-align:center;
+}
+.disclaim b{color:var(--dim);font-weight:600}
+
+/* ============ 答题页 ============ */
+#page-quiz{padding:clamp(26px,6vh,62px) 0 60px}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.back-link{
+  background:none;border:none;color:var(--dim-2);font-family:inherit;font-size:13.5px;
+  cursor:pointer;padding:6px 2px;transition:color .2s;
+}
+.back-link:hover{color:var(--gold)}
+.step-text{font-size:12px;letter-spacing:.16em;color:var(--dim-2)}
+.step-text b{color:var(--gold);font-family:var(--serif);font-size:15px;font-weight:400}
+
+.pbar{height:3px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
+.pbar-fill{
+  height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#C99A54,#F7E3B6);
+  box-shadow:0 0 12px rgba(227,184,115,.55);
+  transition:width .45s cubic-bezier(.4,0,.2,1);
+}
+
+.qcard{
+  margin-top:26px;background:var(--card);border:1px solid var(--line-2);border-radius:22px;
+  padding:30px 30px 32px;position:relative;overflow:hidden;min-height:338px;
+  box-shadow:0 20px 50px rgba(0,0,0,.28);
+}
+.qcard::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(227,184,115,.5),transparent);
+}
+.qcard.shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{
+  10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}
+}
+.q-no{
+  font-family:var(--serif);font-size:12px;letter-spacing:.3em;color:var(--gold-3);margin-bottom:12px;
+}
+.q-title{font-family:var(--serif);font-size:clamp(26px,4.6vw,34px);font-weight:700;line-height:1.42;color:#F3EEE4}
+.q-desc{font-size:13.5px;color:var(--dim-2);margin-top:11px;line-height:1.75}
+.q-body{margin-top:26px}
+
+/* 年份输入 */
+.year-input-wrap{text-align:center;padding:8px 0 4px}
+.year-input{
+  width:100%;max-width:300px;background:rgba(255,255,255,.05);border:1px solid var(--line-2);
+  border-radius:16px;color:var(--gold-2);font-family:var(--serif);
+  font-size:48px;letter-spacing:.24em;font-weight:700;text-align:center;padding:14px 10px 14px 24px;
+  outline:none;transition:border-color .22s,box-shadow .22s,background .22s;
+}
+.year-input::placeholder{color:rgba(255,255,255,.26);letter-spacing:.2em}
+.year-input:focus{
+  border-color:rgba(227,184,115,.6);background:rgba(227,184,115,.06);
+  box-shadow:0 0 0 4px rgba(227,184,115,.1);
+}
+.year-hint{font-size:12.5px;color:var(--dim-2);margin-top:16px;line-height:1.8}
+.year-hint b{color:var(--dim)}
+
+/* 数字按钮 */
+.grid-nums{display:grid;gap:9px}
+.grid-month{grid-template-columns:repeat(4,1fr)}
+.grid-day{grid-template-columns:repeat(7,1fr);gap:7px}
+.num-btn{
+  font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink);cursor:pointer;
+  background:rgba(255,255,255,.045);border:1px solid var(--line-2);border-radius:12px;
+  padding:14px 0;transition:all .18s ease;position:relative;
+}
+.num-btn:hover{border-color:rgba(227,184,115,.48);color:var(--gold-2)}
+.num-btn.sel{
+  background:linear-gradient(135deg,rgba(227,184,115,.9),rgba(201,154,84,.9));
+  border-color:transparent;color:#1E1608;font-weight:700;
+  box-shadow:0 8px 22px rgba(210,160,89,.32);
+}
+.grid-day .num-btn{font-size:15px;padding:11px 0;border-radius:10px}
+.num-btn:disabled{opacity:.2;cursor:not-allowed}
+.num-btn:disabled:hover{border-color:var(--line-2);color:var(--ink)}
+
+/* 关注方向卡 */
+.focus-list{display:flex;flex-direction:column;gap:10px}
+.focus-card{
+  display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;
+  background:rgba(255,255,255,.038);border:1px solid var(--line-2);border-radius:15px;
+  padding:15px 17px;transition:all .18s ease;font-family:inherit;color:inherit;
+}
+.focus-card:hover{background:rgba(227,184,115,.08);border-color:rgba(227,184,115,.34)}
+.focus-card.sel{
+  background:rgba(227,184,115,.11);border-color:rgba(227,184,115,.62);
+  box-shadow:0 0 0 1px rgba(227,184,115,.28),0 10px 26px rgba(0,0,0,.22);
+}
+.focus-ico{
+  width:38px;height:38px;flex:none;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  background:rgba(227,184,115,.1);border:1px solid var(--line);
+}
+.focus-ico svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.focus-txt b{display:block;font-size:15px;font-weight:600;color:#F1EBDF}
+.focus-txt span{display:block;font-size:12.5px;color:var(--dim-2);margin-top:3px}
+.focus-card.sel .focus-txt b{color:var(--gold-2)}
+
+/* 实时预览 */
+.q-live{
+  margin-top:16px;font-size:12.5px;color:var(--dim-2);min-height:20px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;text-align:center;
+  transition:opacity .3s;
+}
+.q-live b{color:var(--gold)}
+
+.q-actions{display:flex;gap:12px;margin-top:26px}
+.q-actions .btn{flex:1}
+.q-actions .btn-primary{flex:1.4}
+.quiz-tip{
+  margin-top:24px;text-align:center;font-size:12px;line-height:1.85;color:var(--dim-2);
+  letter-spacing:.02em;padding:0 10px;
+}
+.quiz-tip b{color:var(--gold-3);font-weight:600}
+
+/* ============ 结果页 ============ */
+#page-result{padding:34px 0 70px}
+.r-hero{text-align:center;position:relative;padding-top:14px}
+.r-num-wrap{position:relative;width:234px;height:234px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+.r-halo{
+  position:absolute;inset:-14px;border-radius:50%;
+  background:radial-gradient(circle,rgba(227,184,115,.26) 0%,rgba(227,184,115,.06) 46%,transparent 70%);
+  animation:breathe 5s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.09);opacity:1}}
+.r-ring{position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(227,184,115,.32)}
+.r-ring-2{position:absolute;inset:-8px;border-radius:50%;border:1px dashed rgba(227,184,115,.16)}
+.r-num{
+  position:relative;font-family:var(--serif);font-size:158px;line-height:1;font-weight:700;
+  background:linear-gradient(160deg,#FBF0D6,#E9C286 42%,#B98F4C);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 28px rgba(210,160,89,.35));
+}
+.r-kicker{font-size:11px;letter-spacing:.36em;color:var(--gold-3);font-weight:600;margin-top:6px}
+.r-title{font-family:var(--serif);font-size:clamp(31px,5.8vw,41px);font-weight:700;letter-spacing:.06em;margin-top:10px;color:#F6F1E7}
+.r-tagline{font-size:15px;color:var(--gold);font-family:var(--serif);margin-top:9px;letter-spacing:.04em}
+.r-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+.r-tags span{
+  font-size:12px;padding:6px 15px;border-radius:99px;
+  background:rgba(227,184,115,.09);border:1px solid var(--line);color:var(--gold-2);letter-spacing:.08em;
+}
+
+
+/* 计算过程 */
+.calc{
+  margin-top:30px;background:var(--card-2);border:1px solid var(--line-2);border-radius:18px;padding:20px 22px;
+}
+.calc-h{font-size:11px;letter-spacing:.24em;color:var(--gold-3);font-weight:600;margin-bottom:14px}
+.calc-row{display:flex;gap:14px;align-items:flex-start;padding:7.5px 0;font-size:13.5px}
+.calc-l{flex:none;width:78px;color:var(--dim-2);letter-spacing:.04em;font-size:13.5px}
+.calc-v{color:#E3DDD0;font-family:var(--num);font-variant-numeric:tabular-nums;word-break:break-all;line-height:1.7;font-size:13.5px;word-spacing:.1em}
+.calc-v .hl{color:var(--gold)}
+.calc-foot{
+  margin-top:14px;padding-top:13px;border-top:1px dashed var(--line-2);
+  font-size:12.5px;color:var(--dim-2);line-height:1.8;
+}
+.calc-foot b{color:var(--gold);font-weight:600}
+
+/* 数字构成 */
+.compose{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.comp{
+  background:var(--card-2);border:1px solid var(--line-2);border-radius:14px;
+  padding:15px 8px;text-align:center;
+}
+.comp-n{font-family:var(--serif);font-size:29px;font-weight:700;color:var(--gold);line-height:1}
+.comp-l{font-size:11px;color:var(--dim-2);margin-top:7px;letter-spacing:.05em}
+
+/* 章节块 */
+.block{
+  margin-top:22px;background:var(--card);border:1px solid var(--line-2);border-radius:20px;
+  padding:26px 26px 28px;position:relative;overflow:hidden;
+}
+.block-h{display:flex;align-items:center;gap:11px;margin-bottom:18px}
+.block-no{
+  font-family:var(--serif);font-size:12px;color:var(--gold-3);letter-spacing:.14em;
+  border:1px solid var(--line);border-radius:6px;padding:2px 7px;flex:none;
+}
+.block-t{font-family:var(--serif);font-size:18.5px;font-weight:600;color:#F3EEE4;letter-spacing:.04em}
+.block-tag{
+  margin-left:auto;font-size:10.5px;letter-spacing:.14em;color:var(--gold);
+  background:rgba(227,184,115,.1);border:1px solid var(--line);border-radius:99px;padding:3px 9px;flex:none;
+}
+.p{font-size:15.2px;line-height:1.95;color:#DBD6CB}
+.p+.p{margin-top:13px}
+
+/* 特质条目 */
+.trait{display:flex;gap:13px;padding:12px 0}
+.trait+.trait{border-top:1px solid rgba(255,255,255,.05)}
+.trait-n{
+  flex:none;width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  background:rgba(227,184,115,.1);border:1px solid var(--line);
+  font-family:var(--serif);font-size:11.5px;color:var(--gold);margin-top:2px;
+}
+.trait p{font-size:14px;line-height:1.85;color:#D5D0C6}
+
+/* 优势/盲区 */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.col-card{background:var(--card-2);border:1px solid var(--line-2);border-radius:15px;padding:17px 18px}
+.col-card.good{border-color:rgba(127,192,156,.26)}
+.col-card.bad{border-color:rgba(220,142,124,.26)}
+.col-h{font-size:12px;letter-spacing:.14em;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.col-card.good .col-h{color:var(--ok)}
+.col-card.bad .col-h{color:var(--warn)}
+.col-h i{width:6px;height:6px;border-radius:50%;background:currentColor;display:block}
+.col-card ul{list-style:none}
+.col-card li{
+  font-size:13.5px;line-height:1.8;color:#CDC8BE;padding-left:14px;position:relative;margin-bottom:9px;
+}
+.col-card li:last-child{margin-bottom:0}
+.col-card li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:1px;background:var(--dim-2)}
+
+/* 三维度 */
+.dim{padding:16px 0}
+.dim+.dim{border-top:1px solid rgba(255,255,255,.05)}
+.dim-h{
+  font-size:13px;letter-spacing:.16em;color:var(--gold);font-weight:600;margin-bottom:9px;
+  display:flex;align-items:center;gap:8px;
+}
+.dim-h .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(227,184,115,.8)}
+.dim p{font-size:14.6px;line-height:1.9;color:#D8D3C9}
+.dim.prime{position:relative}
+.dim.prime .dim-h{color:var(--gold-2)}
+
+/* 建议 */
+.advice{display:flex;flex-direction:column;gap:11px}
+.adv{
+  display:flex;gap:14px;background:rgba(227,184,115,.055);border:1px solid var(--line);
+  border-radius:14px;padding:15px 17px;align-items:flex-start;
+}
+.adv-n{
+  flex:none;font-family:var(--serif);font-size:13px;color:#20180B;width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(135deg,#F6DCA6,#C99A54);display:flex;align-items:center;justify-content:center;
+  font-weight:700;margin-top:1px;
+}
+.adv p{font-size:14.3px;line-height:1.8;color:#E0DACF}
+
+/* 成长处方 */
+.rx-theme{
+  background:linear-gradient(120deg,rgba(227,184,115,.14),rgba(227,184,115,.035));
+  border-left:3px solid var(--gold);border-radius:0 14px 14px 0;
+  padding:15px 18px;margin-bottom:16px;
+  font-size:15.2px;line-height:1.85;color:#F5EAD4;font-weight:500;
+}
+.rx-label{
+  display:block;font-size:10.5px;letter-spacing:.22em;color:var(--gold-3);
+  font-weight:700;margin-bottom:7px;
+}
+.rx-watch{
+  margin-top:16px;background:rgba(220,142,124,.075);
+  border:1px solid rgba(220,142,124,.26);border-radius:13px;
+  padding:13px 16px;font-size:13.6px;line-height:1.8;color:#E9C7BC;
+}
+.rx-watch b{
+  display:block;font-size:10.5px;letter-spacing:.2em;color:#EFA891;
+  font-weight:700;margin-bottom:5px;
+}
+
+/* 九宫格 */
+.nine{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.nine-cell{
+  background:var(--card-2);border:1px solid var(--line-2);border-radius:13px;
+  padding:14px 6px;text-align:center;transition:all .2s;
+}
+.nine-cell b{display:block;font-family:var(--serif);font-size:25px;color:var(--dim);line-height:1;font-weight:700}
+.nine-cell span{display:block;font-size:11.5px;color:var(--dim-2);margin-top:7px;letter-spacing:.06em}
+.nine-cell.me{
+  background:linear-gradient(150deg,rgba(227,184,115,.16),rgba(227,184,115,.05));
+  border-color:rgba(227,184,115,.6);box-shadow:0 8px 24px rgba(210,160,89,.18);
+}
+.nine-cell.me b{color:var(--gold);font-size:24px}
+.nine-cell.me span{color:var(--gold-2);font-weight:600}
+
+/* 结果操作 */
+.r-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}
+.r-actions .btn{flex:1;min-width:130px}
+.r-note{
+  margin-top:26px;font-size:11.5px;line-height:1.95;color:var(--dim-2);
+  border-top:1px solid var(--line-2);padding-top:18px;text-align:center;
+}
+.r-note b{color:var(--dim)}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:38px;transform:translate(-50%,22px);z-index:99;
+  background:rgba(22,26,40,.96);border:1px solid rgba(227,184,115,.42);border-radius:12px;
+  padding:12px 22px;font-size:13.5px;color:var(--gold-2);letter-spacing:.02em;
+  opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.34,1.4,.64,1);
+  box-shadow:0 16px 40px rgba(0,0,0,.5);backdrop-filter:blur(8px);white-space:nowrap;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ 移动端 ============ */
+@media(max-width:620px){
+  .wrap{padding:0 17px}
+  #page-home{padding:34px 0 48px}
+  .hero-badge{font-size:10.5px;padding:6px 14px 6px 11px}
+  .hero-title{font-size:clamp(34px,9.8vw,44px);margin-top:18px;line-height:1.28}
+  .hero-sub{font-size:14px;margin-top:16px;line-height:1.8}
+  .hero-art{max-width:300px;margin-top:24px}
+  .demo{padding:17px 17px;border-radius:16px;margin-top:22px}
+  .demo-line{font-size:12.5px;gap:8px}
+  .demo-line .lbl{min-width:60px;font-size:11px}
+  .feats{margin-top:26px}
+  .feat-n{font-size:26px}
+  .feat-l{font-size:10.5px}
+  .hero-cta{margin-top:28px}
+  .hero-cta .btn-primary{min-width:0;width:100%;font-size:16px}
+  .disclaim{font-size:10.8px;margin-top:28px}
+
+  #page-quiz{padding:24px 0 56px}
+  .qcard{padding:22px 18px 24px;border-radius:18px;margin-top:20px;min-height:280px}
+  .q-desc{font-size:12.5px}
+  .q-body{margin-top:20px}
+  .year-input{font-size:40px;max-width:100%;letter-spacing:.18em;padding:12px 6px 12px 18px}
+  .grid-month{gap:7px}
+  .num-btn{font-size:15.5px;padding:12px 0;border-radius:10px}
+  .grid-day{gap:5px}
+  .grid-day .num-btn{font-size:13.5px;padding:10px 0;border-radius:8px}
+  .focus-card{padding:13px 14px;gap:12px}
+  .focus-ico{width:34px;height:34px}
+  .focus-txt b{font-size:14px}
+  .focus-txt span{font-size:11.5px}
+  .q-actions{margin-top:20px}
+  .btn{padding:14px 20px;font-size:15px}
+
+  #page-result{padding:24px 0 56px}
+  .r-num-wrap{width:176px;height:176px}
+  .r-num{font-size:116px}
+  .r-title{font-size:26px}
+  .r-tagline{font-size:13.5px}
+  .r-tags span{font-size:11px;padding:5px 12px}
+  .calc{padding:17px 16px;margin-top:24px}
+  .calc-row{font-size:12px;gap:10px}
+  .calc-l{width:62px;font-size:11.5px}
+  .compose{grid-template-columns:repeat(4,1fr);gap:7px;margin-top:13px}
+  .comp{padding:12px 4px;border-radius:11px}
+  .comp-n{font-size:21px}
+  .comp-l{font-size:9.5px;margin-top:6px;letter-spacing:0}
+  .block{padding:20px 17px 22px;border-radius:17px;margin-top:16px}
+  .block-h{gap:9px;margin-bottom:14px}
+  .block-t{font-size:17px}
+  .block-no{font-size:10.5px;padding:1px 6px}
+  .block-tag{font-size:9.5px;padding:2px 7px}
+  .p{font-size:14.6px;line-height:1.92}
+  .trait p{font-size:13.2px}
+  .two-col{grid-template-columns:1fr;gap:10px}
+  .col-card{padding:15px 15px}
+  .col-card li{font-size:12.8px}
+  .dim p{font-size:14.2px}
+  .adv p{font-size:14px}
+  .rx-theme{font-size:14.2px;padding:13px 15px;line-height:1.82}
+  .rx-watch{font-size:13.2px;padding:12px 14px}
+  .adv{padding:13px 14px;gap:11px}
+  .nine{gap:7px}
+  .nine-cell{padding:11px 3px;border-radius:11px}
+  .nine-cell b{font-size:18px}
+  .nine-cell span{font-size:10.5px;margin-top:5px}
+  .nine-cell.me b{font-size:21px}
+  .r-actions{gap:9px;margin-top:22px}
+  .r-actions .btn{font-size:14px;padding:13px 12px;min-width:0}
+  #toast{font-size:12.5px;padding:11px 18px;bottom:28px}
+}
+@media(max-width:380px){
+  .grid-day{gap:4px}
+  .grid-day .num-btn{font-size:12.5px;padding:9px 0}
+  .num-btn{font-size:14.5px}
+  .hero-title{font-size:33px}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== 首页 ==================== -->
+<section class="page active" id="page-home">
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-badge"><i></i>LIFE PATH NUMBER</div>
+      <h1 class="hero-title">想知道自己是<br><em>几号人？</em></h1>
+      <p class="hero-sub">只需要你的<strong style="color:#E3B873;font-weight:600">阳历生日</strong>，把它拆开、相加、再加，<br>1 分钟算出属于你的生命数字。</p>
+
+      <div class="hero-art" id="heroArt"></div>
+
+      <div class="demo">
+        <div class="demo-h">算法示例</div>
+        <div class="demo-line"><span class="lbl">阳历生日</span><span class="val">1991 年 4 月 5 日</span></div>
+        <div class="demo-line"><span class="lbl">拆开相加</span><span class="val">1 + 9 + 9 + 1 + 4 + 5 = <b>29</b></span></div>
+        <div class="demo-line"><span class="lbl">继续相加</span><span class="val">2 + 9 = <b>11</b> → 1 + 1 = <b>2</b></span></div>
+        <div class="demo-line"><span class="lbl">生命数字</span><span class="demo-final">2 号人</span></div>
+      </div>
+
+      <div class="feats">
+        <div class="feat"><div class="feat-n">1</div><div class="feat-l">个生日</div></div>
+        <div class="feat"><div class="feat-n">4</div><div class="feat-l">步完成</div></div>
+        <div class="feat"><div class="feat-n">1</div><div class="feat-l">分钟出结果</div></div>
+      </div>
+
+      <div class="hero-cta">
+        <button class="btn btn-primary" id="startBtn">开始测算 →</button>
+        <small id="ctaHint">全程不收集任何个人信息，所有计算都在你的浏览器里完成</small>
+      </div>
+
+      <div class="disclaim">
+        <b>关于这个测评</b><br>
+        生命数字源自西方数字命理（Numerology）的通俗玩法，常被当作一面自我观察的镜子。
+        本页面为<b>原创趣味自评</b>，不具科学依据，<b>不构成性格诊断、心理评估或任何命运预测</b>，
+        请勿据此做重大人生决定。页面不收集、不上传任何数据。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 答题页 ==================== -->
+<section class="page" id="page-quiz">
+  <div class="wrap">
+    <div class="quiz-head">
+      <button class="back-link" id="quitBtn">← 退出</button>
+      <span class="step-text">第 <b id="stepNum">1</b> / 4 步</span>
+    </div>
+    <div class="pbar"><div class="pbar-fill" id="pbarFill"></div></div>
+
+    <div class="qcard" id="qcard">
+      <div class="q-no" id="qNo">STEP 01</div>
+      <h2 class="q-title" id="qTitle"></h2>
+      <p class="q-desc" id="qDesc"></p>
+      <div class="q-body" id="qBody"></div>
+    </div>
+
+    <div class="q-live" id="qLive"></div>
+
+    <div class="q-actions">
+      <button class="btn btn-ghost" id="prevBtn">上一步</button>
+      <button class="btn btn-primary" id="nextBtn">下一步 →</button>
+    </div>
+    <div class="quiz-tip" id="qTip"></div>
+  </div>
+</section>
+
+<!-- ==================== 结果页 ==================== -->
+<section class="page" id="page-result">
+  <div class="wrap" id="resultBody"></div>
+</section>
+
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   数据：九种生命数字
+   ============================================================ */
+const NUMS = {
+  1:{
+    name:"开创者", tagline:"「我先走一步，你们跟上」",
+    keys:["独立","决断","主导"],
+    core:"你的底色是「自己拿主意」。遇到空白地带，别人还在观望，你已经在心里排好了第一步。你对被安排有天然的抵触，哪怕那个安排是对的，也想按自己的方式走一遍。",
+    traits:[
+      "你习惯自己拍板，不太喜欢等别人点头。开会时最怕的是「再研究研究」。",
+      "你判断事情快，靠的是一种近乎直觉的方向感，事后才补理由。",
+      "你不怕当那个出头的人，但很怕被当成「不合群」。"
+    ],
+    strong:["启动快，敢在没把握的时候先迈出第一步","立场清晰，别人容易跟着你走","抗压强，越乱的时候反而越清醒"],
+    blind:["容易把「合作」当成「效率变低」","不太擅长示弱，累了也硬撑","对节奏慢的人耐心不足，容易替人做完"],
+    relation:"在关系里，你常是先开口、先安排、先解决问题的那一个。对方如果长期被动，你会误读成「不在乎」。试着把「我来定」换成「你想怎么走」，把选择权交回去一次。",
+    career:"适合从 0 到 1 的事：新业务、独立负责的项目、创业。层级森严、每件事都要反复请示的环境，会把你磨得很难受。",
+    emotion:"你情绪上来时先行动、后感受，容易把「累」翻译成「我不够努力」。给自己留一点什么都不做的合法时间。",
+    advice:["每周做一件「别人定、你跟随」的小事，体会一次不做主的感觉","把一件不重要的事的决定权，明确交给别人","累的时候先说「我需要帮忙」，而不是硬扛到做完"],
+    growth:{
+      theme:"把「我来做」换成「我们一起做」——学会借力，而不是反复证明自己不需要任何人。",
+      practice:[
+        "接下一个任务时，先问一句：这件事有谁比我更合适？把其中一件真正交出去，不遥控。",
+        "开会时故意最后一个发言，先听完三种不同做法，再说你的判断。",
+        "每周记一次「别人帮到了我」的具体时刻，只记录，不评价、不还人情。"
+      ],
+      watch:"把独立活成孤立：什么都自己扛，扛到最后对所有人失望，还觉得是别人不靠谱。"
+    }
+  },
+  2:{
+    name:"协调者", tagline:"「我在，你别急」",
+    keys:["共情","配合","细腻"],
+    core:"你的底色是「感受别人」。屋子里的气氛一变，你比谁都先察觉，甚至对方自己都还没意识到。你天生会把对立的两个人拉到一张桌子上，但代价常常是自己吞下那些不舒服。",
+    traits:[
+      "你对语气、表情、回复速度极其敏感，一句话的停顿你都能听出意思。",
+      "你不喜欢冲突，但也不是没脾气——只是你的脾气总迟到。",
+      "你记得别人所有的小习惯，却很少说清自己想要什么。"
+    ],
+    strong:["天然的倾听者，别人愿意跟你说真话","能在细节里把人照顾到，让人觉得被看见","擅长协作与粘合，是团队里的润滑剂"],
+    blind:["总先照顾别人的感受，把自己的需求往后放","很难拒绝，答应了才发现做不完","被误解时倾向沉默，而不是澄清"],
+    relation:"你付出得很安静，安静到对方以为你不需要回报。长期下来容易积成一句「我做了这么多，你怎么没看见」。练习把需求说成完整的句子，而不是暗示和等待。",
+    career:"适合需要信任与协作的角色：客户成功、人力、教育、医护、项目协调。要你独自硬扛、没人可商量的岗位，会持续消耗你。",
+    emotion:"你的情绪像一根连着别人的线，对方不好你就跟着沉。分清「这是他的情绪」和「这是我的情绪」，是你要练很久的一课。",
+    advice:["每天说一次「我想要……」，哪怕只是「我想吃这个」","本周拒绝一件你其实不想做的事，不用给长篇理由","情绪不好时，先别急着去照顾别人"],
+    growth:{
+      theme:"把「我都可以」换成「我想要」——先把自己放回关系里，再谈照顾别人。",
+      practice:[
+        "每次答应之前停三秒，问自己：我是真的想做，还是不敢拒绝？",
+        "每周提一个明确的要求，说清时间、内容和期待，不加「随便」「都行」。",
+        "被误解时先澄清一次事实，再决定要不要退让——澄清不是吵架。"
+      ],
+      watch:"用付出换安全感：做得越多越不敢开口要，最后积成一句「我做了这么多，你怎么没看见」。"
+    }
+  },
+  3:{
+    name:"表达者", tagline:"「说出来，我才想明白」",
+    keys:["表达","乐观","想象"],
+    core:"你的底色是「表达」。你得说出来、写下来、讲给别人听，才真正想清楚一件事。你还有一种稀有的能力：把很苦的事讲成段子，让别人笑，也让自己缓过来。",
+    traits:[
+      "你脑子里同时开着好几个窗口，思路跳得快，别人常常跟不上。",
+      "你有把冷场救回来的天赋，人群中你很容易被记住。",
+      "你不太允许自己低落，总想快点好起来。"
+    ],
+    strong:["感染力强，能把气氛和人心一起带动","创意密度高，联想快，容易出新点子","恢复力好，跌倒了还能笑出来"],
+    blind:["开头热情高，收尾容易断在半路","话题跳跃，别人需要花力气跟上你","用幽默绕开真正的情绪，笑着笑着就绕过去了"],
+    relation:"你是关系里的气氛组，但有时对方需要的不是被逗笑，而是被认真对待。严肃的话不用玩笑包装，说出来更有分量。",
+    career:"适合内容、创意、品牌、教育、直播等「被看见」的工作。高度重复、不需要表达的岗位，会迅速磨掉你的热情。",
+    emotion:"你不太给自己难过的权利，一难受就找点热闹盖过去。允许难过存在几天，它不会把你拖垮。",
+    advice:["一次只把一个项目推到收尾，再开下一个","重要的话直接说，不用先讲个笑话垫着","每周留一段不产出、不表达的空白时间"],
+    growth:{
+      theme:"把「说得好」变成「做到底」——给热情装一个收尾的开关。",
+      practice:[
+        "同时只推进两个项目，第三个想法先写进「以后再说」清单，不立刻开工。",
+        "给每件事定一条「完成线」，到了就交，不为了更好再拖三天。",
+        "难过的时候不找热闹盖住，自己安静待够二十分钟。"
+      ],
+      watch:"用热闹盖住情绪：笑着笑着，就忘了自己真正在乎的是什么。"
+    }
+  },
+  4:{
+    name:"建造者", tagline:"「稳稳地来，才走得远」",
+    keys:["秩序","踏实","可靠"],
+    core:"你的底色是「结构」。有计划和清单你才安心，答应的事一定做到，对「差不多就行」有一种生理性的不适。别人眼里你是地基，你自己知道那有多费力。",
+    traits:[
+      "你需要看得见的步骤，才敢开始一件大事。",
+      "你的靠谱是长期积累出来的，不是表演出来的。",
+      "变化突然来的时候，你第一反应是抗拒，而不是兴奋。"
+    ],
+    strong:["执行力强，能把想法落成流程和标准","可靠，是团队里最不容易塌的那块地基","注重细节，出错率明显低于平均"],
+    blind:["变化来时先抗拒，容易错过窗口期","对自己和别人都要求高，显得不近人情","把「忙」当成价值的证明，停下来就慌"],
+    relation:"你用做事表达爱：修好坏掉的东西、记得交费、把生活安排妥当。但对方可能更想听一句「我在乎你」。语言上的表达，别省。",
+    career:"适合需要长期积累与精细度的领域：工程、财务、法务、运营、手艺。频繁换方向、规则不明的环境会让你焦虑。",
+    emotion:"你把情绪当成一个待解决的问题，而不是需要被感受的东西。有时候先难受一会儿，比马上「处理好」更有用。",
+    advice:["每月做一件完全没计划的小事，看看会怎样","把「必须做好」改成「先做完」，允许第一版粗糙","用一句直白的话表达在乎，不用行动代替"],
+    growth:{
+      theme:"把「不能出错」松成「可以先试」——允许自己交一个七十分的版本。",
+      practice:[
+        "每周做一件完全没有计划的事，出门前不定路线、不查攻略。",
+        "挑一件任务限时做出第一版，到点就交，不许回头返工。",
+        "对一个人直接说「我需要你」，而不是把所有事做完再说。"
+      ],
+      watch:"用忙碌证明价值：一停下来就慌，最后把自己活成一台不能停的机器。"
+    }
+  },
+  5:{
+    name:"自由者", tagline:"「一定还有别的可能」",
+    keys:["自由","好奇","变化"],
+    core:"你的底色是「可能性」。你对「只能这样」这句话极度敏感，总想看看另一条路长什么样。你适应力强，换个环境很快就上手，但也很讨厌被定义成一个固定的样子。",
+    traits:[
+      "你学新东西快，因为你是真的好奇，不是为了有用。",
+      "你在变化里反而稳，在重复里反而慌。",
+      "你不喜欢被安排，也不喜欢被期待成「一直不变的人」。"
+    ],
+    strong:["学习速度快，跨界能力强","在不确定里保持弹性，不容易崩","见得多、视角宽，能带来新解法"],
+    blind:["承诺前先想好退路，容易让人没有安全感","兴趣转移快，很多事只到「入门」","用「自由」回避本该承担的责任"],
+    relation:"你需要空间，也需要有人愿意等你回来。但对方不是你随时可以搁置的选项。把边界讲清楚，比突然消失要好得多。",
+    career:"适合销售、市场、媒体、旅行、跨界项目等有变化的工作。极度固定的流程和一眼看到头的岗位，会让你迅速耗竭。",
+    emotion:"你不喜欢被困在负面情绪里，会立刻找新鲜事盖过去。但没被处理的情绪，会以别的方式回来找你。",
+    advice:["给一段关系或一个项目设一个「至少坚持三个月」的承诺","把你真正想深入的领域写下来，只留三个","想逃的时候，先待 24 小时再做决定"],
+    growth:{
+      theme:"把「还有别的可能」收成「先把这一条走完」——自由需要一点深度做底。",
+      practice:[
+        "选一件小事连续做三十天，不换方向、不加新花样。",
+        "想换跑道时，先写下现在这条路的三个好处，再决定走不走。",
+        "把「我不喜欢被定义」换成「我选择这样」——主动给自己下定义。"
+      ],
+      watch:"用「探索」逃避深入：什么都试过一点，什么都没真正拥有。"
+    }
+  },
+  6:{
+    name:"守护者", tagline:"「我来照顾，你放心」",
+    keys:["责任","温暖","平衡"],
+    core:"你的底色是「照顾」。你天然会注意到谁没被照顾到——桌上谁没说话、谁的水杯空了。你对家、对「自己人」有很强的责任感，也追求关系里的和谐与体面。",
+    traits:[
+      "你很容易把别人的事，自动升级成自己的事。",
+      "你审美在线，会把身边的环境经营得舒服。",
+      "你付出后其实是有期待的，只是不好意思说。"
+    ],
+    strong:["让人感到安全、被接住","肯为在乎的人长期稳定地付出","会把关系和生活打理得体面细致"],
+    blind:["过度承担，把别人的责任接到自己肩上","付出后暗暗期待回报，落空就委屈","用「为你好」替别人做了决定"],
+    relation:"你是那个记得所有纪念日的人。但照顾不等于接管——先问一句「你需要我做什么」，比直接上手更贴心，也更不容易累。",
+    career:"适合教育、医护、心理、服务、设计、与家庭相关的行业。需要长期冷硬决策、不谈感情的岗位，会让你内耗。",
+    emotion:"你习惯先安顿所有人，最后才轮到自己。你的疲惫值得被认真对待，不是「忍忍就过去了」。",
+    advice:["帮人之前先问一句「你需要我帮忙吗」","每周留半天，只属于你自己，不解释","把「我应该」换成「我愿意」，不愿意的就放下"],
+    growth:{
+      theme:"把「我来负责」划出边界——你可以关心，但不必替所有人扛。",
+      practice:[
+        "帮人之前先问：这件事该我负责吗？不该，就只在被请求时出手。",
+        "每天留半小时只属于自己，不接电话、不回消息、不解释。",
+        "练习说「这件事我帮不了」，说完不补充理由、不补偿。"
+      ],
+      watch:"把被需要当成被爱：一旦没人需要你，就怀疑自己还有没有价值。"
+    }
+  },
+  7:{
+    name:"探究者", tagline:"「让我先想清楚」",
+    keys:["内省","求真","深度"],
+    core:"你的底色是「追问」。你不满足于表面答案，习惯往下再挖一层。你需要独处来充电，对「大家都这么说」的说法天然保持警惕。",
+    traits:[
+      "你在人群里能待，但待久了必须消失一段时间。",
+      "你看得见别人话里的逻辑漏洞，有时忍不住指出来。",
+      "你宁愿慢一点，也不愿意交出一个自己不信的答案。"
+    ],
+    strong:["分析力强，能看穿表面下的结构","专注度深，钻得进去，能做出有厚度的东西","不轻易被情绪和舆论带走"],
+    blind:["想得太多、动得太少，机会在思考中流走","用理性包裹情绪，别人很难靠近","对「不够深刻」的人事缺乏耐心"],
+    relation:"你需要独处，但别让独处变成回避。对方要的不是你把关系分析清楚，而是你在场。",
+    career:"适合研究、技术、数据、写作、咨询等需要深度的领域。高频社交、快速应酬的岗位会持续消耗你。",
+    emotion:"你习惯分析情绪，而不是感受情绪。有时候不用搞懂自己为什么难过，先承认难过就够了。",
+    advice:["想清楚七成就开始做，剩下三成边走边补","每周主动向一个人说一件真实的感受，不解释理由","把独处写进日程表，而不是偷时间"],
+    growth:{
+      theme:"把「再想想」推到「先做一次」——答案常在行动里，不在思考里。",
+      practice:[
+        "给每个决定设一个思考期限，到点必须选，哪怕选的不是最优。",
+        "每周把一个想法讲给别人听，用日常话讲，不许躲在概念里。",
+        "做一件不需要想明白就能开始的小事：散步、做饭、擦桌子。"
+      ],
+      watch:"用分析代替行动：想得越深，越不敢开始，最后用「我还没准备好」收场。"
+    }
+  },
+  8:{
+    name:"成就者", tagline:"「把事做成，才算数」",
+    keys:["目标","掌控","结果"],
+    core:"你的底色是「结果」。你天生对资源怎么用有感觉——时间、人力、钱，在你眼里都是可以被安排的东西。目标一旦定下，你会盯着它走到底。",
+    traits:[
+      "你尊重能力，不太买「努力过就好」这套说法。",
+      "你在关键时刻能顶住，压力越大反而越集中。",
+      "你不太习惯承认做不到，也不喜欢被人看见犹豫。"
+    ],
+    strong:["组织与统筹能力强，能把复杂的事推着往前走","抗压，在关键时刻不容易掉链子","对成本和收益的判断比多数人准"],
+    blind:["容易把人当资源，忽略情绪成本","用成就衡量自我价值，一停下来就慌","强势的时候听不进反对意见"],
+    relation:"你习惯解决问题，但关系里有时不需要方案，只需要陪伴。别急着给建议，先坐下来听完。",
+    career:"适合管理、商业、投资、创业、销售等结果导向的领域。你需要看得见进展，长期没有反馈会耗空你。",
+    emotion:"你把脆弱当弱点藏起来。真正的强大，是允许自己在信任的人面前不强大。",
+    advice:["每天留 20 分钟不谈目标、不复盘","问身边的人「你最近怎么样」，然后听他说完","把一件失败的事，讲给一个你信任的人听"],
+    growth:{
+      theme:"把「做成」扩成「过好」——结果之外，给自己留一点没用但快乐的时间。",
+      practice:[
+        "每周安排一件没有产出的活动，不拍照、不分享、不打卡。",
+        "把「这有什么用」换成「我喜欢吗」，做一次纯凭喜好的选择。",
+        "对一个人示弱一次，说出「我最近有点撑不住」。"
+      ],
+      watch:"把价值绑在成绩上：一旦停下来，就觉得自己一文不值。"
+    }
+  },
+  9:{
+    name:"理想者", tagline:"「我想到的是更大的事」",
+    keys:["共情","格局","放下"],
+    core:"你的底色是「更大的图景」。你会关心这件事对更多人的意义，对别人的处境有天然的共情。你可能比同龄人更早学会告别，也更早明白有些事留不住。",
+    traits:[
+      "你很容易被「意义」打动，也很容易因「无意义」而疲惫。",
+      "你的包容度高，能接纳很多别人接纳不了的人。",
+      "你不太擅长处理琐碎的现实问题，容易拖着。"
+    ],
+    strong:["视野大，能跳出个人得失看问题","共情力强，能带动和感染他人","有理想感，做事有内在的驱动力"],
+    blind:["为大局牺牲自己，长期透支","理想落不了地时会强烈失望，甚至想全盘放弃","不擅长处理琐碎，容易被细节拖住"],
+    relation:"你容易爱上一个人的「可能性」，而不是他本来的样子。看清算不算合适，比一味包容更重要。",
+    career:"适合公益、教育、医疗、文化、传媒、国际事务等有意义感的领域。纯逐利、只看数字的环境会让你失去动力。",
+    emotion:"你的情绪经常和「世界好不好」绑在一起。把注意力收回到眼前能做的三件小事上，会好很多。",
+    advice:["每周做一件具体的、微小的好事，不求影响","为一个理想设定一个可以量化的第一步","练习说「这个我帮不了」，不会有损你的善意"],
+    growth:{
+      theme:"把「为所有人」收回到「先顾好自己」——你不需要拯救每个人。",
+      practice:[
+        "每天做一件只对自己好的事，不告诉任何人。",
+        "想帮一个人时先问「他请求了吗」，没请求就只陪伴，不接管。",
+        "把一个大理想拆成这周能做完的一件小事，先做完这一件。"
+      ],
+      watch:"用宏大叙事逃避具体：谈改变世界，却收拾不好自己的房间。"
+    }
+  }
+};
+
+const FOCUS = {
+  self:{label:"我到底是个什么样的人", hint:"先看清自己的底色与惯性", short:"先讲底色"},
+  relation:{label:"我和别人的关系", hint:"在亲密关系与相处中的模式", short:"先讲关系"},
+  career:{label:"我的工作与方向", hint:"什么事做起来更顺、更耗", short:"先讲工作"},
+  emotion:{label:"我的情绪与内耗", hint:"情绪从哪来、怎么消解", short:"先讲情绪"}
+};
+
+const $ = id => document.getElementById(id);
+
+/* ============================================================
+   首页插画：数字星盘
+   ============================================================ */
+function discSVG(){
+  const cx=160, cy=160, R=108;
+  const SYMF="'Siyuan Digits','Source Han Sans SC','Noto Sans SC',sans-serif";
+  const pts=[];
+  for(let i=1;i<=9;i++){
+    const a=(-90+(i-1)*40)*Math.PI/180;
+    pts.push({i, x:cx+R*Math.cos(a), y:cy+R*Math.sin(a)});
+  }
+  const poly = pts.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+  const spokes = pts.map((p,i)=>{
+    const n=pts[(i+4)%9];
+    return `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${n.x.toFixed(1)}" y2="${n.y.toFixed(1)}" stroke="rgba(227,184,115,.10)" stroke-width=".7"/>`;
+  }).join("");
+  const nodes = pts.map(p=>`
+    <g>
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="17" fill="rgba(227,184,115,.08)" stroke="rgba(227,184,115,.5)" stroke-width="1.1"/>
+      <text x="${p.x.toFixed(1)}" y="${(p.y+5.6).toFixed(1)}" text-anchor="middle"
+        font-size="17" font-weight="700" font-family="${SYMF}" fill="#EFCD96">${p.i}</text>
+    </g>`).join("");
+  const stars = [[30,40,1.1],[292,32,1.3],[300,254,1],[38,262,1.2],[206,306,.9],[96,22,.9]]
+    .map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#F7E3B6" opacity=".5"/>`).join("");
+  return `<svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="数字星盘插画：九个数围绕圆心">
+    <defs>
+      <radialGradient id="core" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#F7E3B6" stop-opacity=".55"/>
+        <stop offset="55%" stop-color="#E3B873" stop-opacity=".12"/>
+        <stop offset="100%" stop-color="#E3B873" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#E3B873" stop-opacity=".55"/>
+        <stop offset="50%" stop-color="#7E8CC8" stop-opacity=".25"/>
+        <stop offset="100%" stop-color="#E3B873" stop-opacity=".5"/>
+      </linearGradient>
+    </defs>
+    <circle cx="${cx}" cy="${cy}" r="156" fill="url(#core)"/>
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="url(#ringG)" stroke-width="1"/>
+    <circle cx="${cx}" cy="${cy}" r="${R+16}" fill="none" stroke="rgba(255,255,255,.06)" stroke-width=".8" stroke-dasharray="2 7"/>
+    <polygon points="${poly}" fill="none" stroke="rgba(227,184,115,.20)" stroke-width=".9"/>
+    ${spokes}
+    <circle cx="${cx}" cy="${cy}" r="34" fill="none" stroke="rgba(227,184,115,.42)" stroke-width=".9"/>
+    <circle cx="${cx}" cy="${cy}" r="26" fill="rgba(8,12,23,.78)"/>
+    <path d="M${cx} ${cy-15} L${cx+3.6} ${cy-3.6} L${cx+15} ${cy} L${cx+3.6} ${cy+3.6} L${cx} ${cy+15} L${cx-3.6} ${cy+3.6} L${cx-15} ${cy} L${cx-3.6} ${cy-3.6} Z"
+      fill="#F7E3B6" opacity=".92"/>
+    <circle cx="${cx}" cy="${cy}" r="2.2" fill="#080C17"/>
+    ${nodes}
+    ${stars}
+  </svg>`;
+}
+
+/* ============================================================
+   状态与计算
+   ============================================================ */
+const ANSWERS = {year:null, month:null, day:null, focus:null};
+let step = 0;
+let started = false;
+let autoNext = true;   // 选中后是否自动进入下一步（用户点「上一步」回看时暂停）
+const TOTAL_STEPS = 4;
+const STORE_KEY = "lifepath_v1";
+
+function saveProgress(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(ANSWERS)); }catch(e){}
+}
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return;
+    const o = JSON.parse(raw);
+    if(!o || typeof o!=="object") return;
+    const cy = new Date().getFullYear();
+    if(Number.isInteger(o.year) && o.year>=1900 && o.year<=cy) ANSWERS.year = o.year;
+    if(Number.isInteger(o.month) && o.month>=1 && o.month<=12) ANSWERS.month = o.month;
+    if(Number.isInteger(o.day) && o.day>=1 && o.day<=31) ANSWERS.day = o.day;
+    if(o.focus && FOCUS[o.focus]) ANSWERS.focus = o.focus;
+  }catch(e){}
+}
+
+function digitSum(n){ return String(n).split("").reduce((a,c)=>a+Number(c),0); }
+function chainOf(n){
+  const c=[n]; let x=n, guard=0;
+  while(x>9 && guard++<12){ x=digitSum(x); c.push(x); }
+  return c;
+}
+function daysInMonth(y,m){
+  if(!m) return 31;
+  return new Date(y||2000, m, 0).getDate();
+}
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"instant"});
+}
+function toast(msg){
+  const t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),1900);
+}
+function shake(el){
+  el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+}
+
+/* ============================================================
+   答题流程
+   ============================================================ */
+const STEPS = [
+  {no:"STEP 01", title:"先告诉我，你出生在哪一年",
+   desc:"填阳历（公历）年份就好。不确定的话，看身份证上的出生日期。"},
+  {no:"STEP 02", title:"哪一个月",
+   desc:"同样是阳历月份，不是农历。闰月按阳历对应的月份选。"},
+  {no:"STEP 03", title:"哪一天",
+   desc:"阳历日期。选完我会实时帮你把数字加起来。"},
+  {no:"STEP 04", title:"现在，你最想先看清哪一面",
+   desc:"这一步不影响你的生命数字，只决定报告先把你关心的那一块讲透。"}
+];
+
+const TIPS = [
+  "不知道阳历生日？可以看看<b>身份证</b>或<b>户口本</b>上登记的出生日期。",
+  "月份按<b>阳历</b>来，身份证上写的 4 月就选 4 月。",
+  "选完日期，我会立刻帮你把<b>所有数字加起来</b>，你可以在下方看到过程。",
+  "这一步只影响报告的<b>讲述顺序</b>，不会改变你的生命数字。"
+];
+
+function renderStep(){
+  const s = STEPS[step];
+  $("stepNum").textContent = step+1;
+  $("pbarFill").style.width = ((step+1)/TOTAL_STEPS*100)+"%";
+  $("qNo").textContent = s.no;
+  $("qTitle").textContent = s.title;
+  $("qDesc").textContent = s.desc;
+  $("prevBtn").style.display = step===0 ? "none" : "flex";
+  $("nextBtn").innerHTML = step===TOTAL_STEPS-1 ? "查看结果 →" : "下一步 →";
+  $("qLive").innerHTML = liveText();
+  $("qTip").innerHTML = TIPS[step];
+
+  const body = $("qBody");
+  body.innerHTML = "";
+
+  if(step===0){
+    const w = document.createElement("div");
+    w.className = "year-input-wrap";
+    const inp = document.createElement("input");
+    inp.className="year-input"; inp.type="text"; inp.inputMode="numeric";
+    inp.maxLength=4; inp.placeholder="1991"; inp.autocomplete="off";
+    inp.setAttribute("aria-label","出生年份");
+    if(ANSWERS.year) inp.value = ANSWERS.year;
+    const hint = document.createElement("div");
+    hint.className="year-hint";
+    hint.innerHTML = "请输入 4 位年份，例如 <b>1991</b>";
+    inp.addEventListener("input", ()=>{
+      inp.value = inp.value.replace(/\D/g,"").slice(0,4);
+      const v = inp.value;
+      ANSWERS.year = v.length===4 ? Number(v) : null;
+      const cy = new Date().getFullYear();
+      if(v.length===4 && (Number(v)<1900 || Number(v)>cy)){
+        hint.innerHTML = `年份要在 <b>1900</b> – <b>${cy}</b> 之间`;
+        hint.style.color = "#DC8E7C";
+        ANSWERS.year = null;
+      }else{
+        hint.innerHTML = "请输入 4 位年份，例如 <b>1991</b>";
+        hint.style.color = "";
+      }
+      $("qLive").innerHTML = liveText();
+      saveProgress();
+    });
+    inp.addEventListener("keydown", e=>{
+      if(e.key==="Enter"){ e.preventDefault(); goNext(); }
+    });
+    w.appendChild(inp); w.appendChild(hint);
+    body.appendChild(w);
+    setTimeout(()=>inp.focus({preventScroll:true}), 60);
+
+  }else if(step===1){
+    const g = document.createElement("div");
+    g.className = "grid-nums grid-month";
+    for(let m=1;m<=12;m++){
+      const b = document.createElement("button");
+      b.className = "num-btn" + (ANSWERS.month===m?" sel":"");
+      b.textContent = m;
+      b.onclick = ()=>pickNumber("month", m, b);
+      g.appendChild(b);
+    }
+    body.appendChild(g);
+
+  }else if(step===2){
+    const max = daysInMonth(ANSWERS.year, ANSWERS.month);
+    if(ANSWERS.day && ANSWERS.day>max) ANSWERS.day = null;
+    const g = document.createElement("div");
+    g.className = "grid-nums grid-day";
+    for(let d=1; d<=31; d++){
+      const b = document.createElement("button");
+      b.className = "num-btn" + (ANSWERS.day===d?" sel":"");
+      b.textContent = d;
+      if(d>max){ b.disabled = true; }
+      else{ b.onclick = ()=>pickNumber("day", d, b); }
+      g.appendChild(b);
+    }
+    body.appendChild(g);
+
+  }else{
+    const list = document.createElement("div");
+    list.className = "focus-list";
+    const icons = {
+      self:'<path d="M12 3a4 4 0 100 8 4 4 0 000-8z"/><path d="M4 20c0-3.3 3.6-5.5 8-5.5s8 2.2 8 5.5"/>',
+      relation:'<path d="M8 11a3 3 0 100-6 3 3 0 000 6z"/><path d="M16 11a3 3 0 100-6 3 3 0 000 6z"/><path d="M2 20c0-2.8 2.7-4.5 6-4.5"/><path d="M22 20c0-2.8-2.7-4.5-6-4.5"/><path d="M9 20c0-2.4 1.3-4 3-4s3 1.6 3 4"/>',
+      career:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7"/><path d="M3 12h18"/>',
+      emotion:'<path d="M12 20s-7-4.4-7-9.2A4 4 0 0112 8a4 4 0 017 2.8C19 15.6 12 20 12 20z"/>'
+    };
+    Object.keys(FOCUS).forEach(k=>{
+      const f = FOCUS[k];
+      const b = document.createElement("button");
+      b.className = "focus-card" + (ANSWERS.focus===k?" sel":"");
+      b.innerHTML = `<span class="focus-ico"><svg viewBox="0 0 24 24">${icons[k]}</svg></span>
+        <span class="focus-txt"><b>${f.label}</b><span>${f.hint}</span></span>`;
+      b.onclick = ()=>{
+        ANSWERS.focus = k;
+        list.querySelectorAll(".focus-card").forEach(x=>x.classList.remove("sel"));
+        b.classList.add("sel");
+        $("qLive").innerHTML = liveText();
+        saveProgress();
+        if(autoNext) setTimeout(()=>{ if(ANSWERS.focus===k) goNext(); }, 260);
+      };
+      list.appendChild(b);
+    });
+    body.appendChild(list);
+  }
+}
+
+function pickNumber(key, val, btn){
+  ANSWERS[key] = val;
+  btn.parentNode.querySelectorAll(".num-btn").forEach(b=>b.classList.remove("sel"));
+  btn.classList.add("sel");
+  $("qLive").innerHTML = liveText();
+  saveProgress();
+  if(autoNext) setTimeout(()=>{ if(ANSWERS[key]===val) goNext(); }, 230);
+}
+
+function liveText(){
+  const {year,month,day} = ANSWERS;
+  if(!year && !month && !day) return "";
+  const parts = [];
+  if(year) parts.push(year+" 年");
+  if(month) parts.push(month+" 月");
+  if(day) parts.push(day+" 日");
+  let t = "你选择的是 " + parts.join(" ");
+  if(year && month && day){
+    const digits = `${year}${month}${day}`.split("").map(Number);
+    const total = digits.reduce((a,b)=>a+b,0);
+    t += ` · 数字相加 ${digits.join("+")} = <b>${total}</b>`;
+    if(total>9){
+      const ch = chainOf(total);
+      t += ` → <b>${ch[ch.length-1]}</b>`;
+    }else{
+      t += ` → <b>${total}</b>`;
+    }
+  }
+  return t;
+}
+
+function validateStep(){
+  if(step===0){
+    if(!ANSWERS.year){ toast("先填一下出生年份"); shake($("qcard")); return false; }
+  }
+  if(step===1 && !ANSWERS.month){ toast("还没选月份哦"); shake($("qcard")); return false; }
+  if(step===2 && !ANSWERS.day){ toast("还没选日期哦"); shake($("qcard")); return false; }
+  if(step===3 && !ANSWERS.focus){ toast("选一个你最想看清的方向"); shake($("qcard")); return false; }
+  return true;
+}
+function goNext(){
+  if(!validateStep()) return;
+  autoNext = true;
+  if(step < TOTAL_STEPS-1){ step++; renderStep(); }
+  else{ calculateAndShow(); }
+}
+function goPrev(){
+  if(step>0){ autoNext = false; step--; renderStep(); }
+}
+
+/* ============================================================
+   计算与结果渲染
+   ============================================================ */
+function computeResult(){
+  const {year,month,day,focus} = ANSWERS;
+  const digits = `${year}${month}${day}`.split("").map(Number);
+  const total = digits.reduce((a,b)=>a+b,0);
+  const ch = chainOf(total);
+  const life = ch[ch.length-1];
+  const steps = [];
+  for(let i=1;i<ch.length;i++){
+    steps.push({from:ch[i-1], to:ch[i], expr: String(ch[i-1]).split("").join(" + ") + " = " + ch[i]});
+  }
+  return {
+    year, month, day, focus, digits, total, chain:ch, life,
+    reduceSteps: steps,
+    monthNum: chainOf(month).pop(),
+    dayNum: chainOf(day).pop(),
+    yearNum: chainOf(year).pop()
+  };
+}
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function renderResult(){
+  const r = computeResult();
+  const p = NUMS[r.life];
+  const fo = FOCUS[r.focus];
+  const dateStr = `${r.year} 年 ${r.month} 月 ${r.day} 日`;
+
+  /* 计算过程 */
+  let calcRows = `<div class="calc-row"><span class="calc-l">阳历生日</span><span class="calc-v">${dateStr}</span></div>`;
+  calcRows += `<div class="calc-row"><span class="calc-l">拆开相加</span><span class="calc-v">${r.digits.join(" + ")} = <span class="hl">${r.total}</span></span></div>`;
+  r.reduceSteps.forEach(s=>{
+    calcRows += `<div class="calc-row"><span class="calc-l">继续相加</span><span class="calc-v">${s.expr.replace(/= (\d+)/, '= <span class="hl">$1</span>')}</span></div>`;
+  });
+
+  /* 三维度排序 */
+  const dimOrder = r.focus==="relation" ? ["relation","career","emotion"]
+    : r.focus==="career" ? ["career","relation","emotion"]
+    : r.focus==="emotion" ? ["emotion","relation","career"]
+    : ["relation","career","emotion"];
+  const dimLabel = {relation:"在关系里", career:"在事情上", emotion:"在情绪里"};
+  const dimKey = {relation:"relation", career:"career", emotion:"emotion"};
+
+  const dimsHTML = dimOrder.map((k,i)=>{
+    const prime = (r.focus==="relation"&&k==="relation")||(r.focus==="career"&&k==="career")||(r.focus==="emotion"&&k==="emotion");
+    return `<div class="dim${prime?" prime":""}">
+      <div class="dim-h"><span class="dot"></span>${dimLabel[k]}${prime?' · 你关注的重点':''}</div>
+      <p>${esc(p[k])}</p>
+    </div>`;
+  }).join("");
+
+  /* 九宫格 */
+  let nine = "";
+  for(let i=1;i<=9;i++){
+    const me = i===r.life;
+    nine += `<div class="nine-cell${me?" me":""}"><b>${i}</b><span>${NUMS[i].name}${me?" · 你":""}</span></div>`;
+  }
+
+  const html = `
+    <div class="r-hero">
+      <div class="r-num-wrap">
+        <div class="r-halo"></div>
+        <div class="r-ring-2"></div>
+        <div class="r-ring"></div>
+        <span class="r-num">${r.life}</span>
+      </div>
+      <div class="r-kicker">YOUR LIFE PATH NUMBER</div>
+      <h2 class="r-title">${p.name}</h2>
+      <div class="r-tagline">${p.tagline}</div>
+      <div class="r-tags">${p.keys.map(k=>`<span>${k}</span>`).join("")}</div>
+    </div>
+
+    <div class="calc">
+      <div class="calc-h">你的计算过程</div>
+      ${calcRows}
+      <div class="calc-foot">
+        一直加到个位数为止，得到 <b>${r.life}</b> 号。你的生日数字构成：
+        年份数 <b>${r.yearNum}</b> · 月份数 <b>${r.monthNum}</b> · 日期数 <b>${r.dayNum}</b>
+      </div>
+      <div class="compose">
+        <div class="comp"><div class="comp-n">${r.life}</div><div class="comp-l">生命数字</div></div>
+        <div class="comp"><div class="comp-n">${r.dayNum}</div><div class="comp-l">日期数</div></div>
+        <div class="comp"><div class="comp-n">${r.monthNum}</div><div class="comp-l">月份数</div></div>
+        <div class="comp"><div class="comp-n">${r.yearNum}</div><div class="comp-l">年份数</div></div>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="block-h"><span class="block-no">01</span><span class="block-t">你的底色</span>
+        ${r.focus==="self"?'<span class="block-tag">你特别关注</span>':""}</div>
+      <p class="p">${esc(p.core)}</p>
+      <div style="margin-top:16px">
+        ${p.traits.map((t,i)=>`<div class="trait"><div class="trait-n">${i+1}</div><p>${esc(t)}</p></div>`).join("")}
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-h"><span class="block-no">02</span><span class="block-t">优势与盲区</span></div>
+      <div class="two-col">
+        <div class="col-card good">
+          <div class="col-h"><i></i>你的天赋</div>
+          <ul>${p.strong.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+        </div>
+        <div class="col-card bad">
+          <div class="col-h"><i></i>容易卡住的地方</div>
+          <ul>${p.blind.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-h"><span class="block-no">03</span><span class="block-t">现实中的你</span>
+        <span class="block-tag">${fo.short}</span></div>
+      ${dimsHTML}
+    </section>
+
+    <section class="block">
+      <div class="block-h"><span class="block-no">04</span><span class="block-t">三件可以马上做的事</span></div>
+      <div class="advice">
+        ${p.advice.map((a,i)=>`<div class="adv"><div class="adv-n">${i+1}</div><p>${esc(a)}</p></div>`).join("")}
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-h"><span class="block-no">05</span><span class="block-t">成长处方</span>
+        <span class="block-tag">往后怎么走</span></div>
+      <div class="rx-theme">
+        <span class="rx-label">核心课题</span>
+        ${esc(p.growth.theme)}
+      </div>
+      <div class="advice">
+        ${p.growth.practice.map((t,i)=>`<div class="adv"><div class="adv-n">${i+1}</div><p>${esc(t)}</p></div>`).join("")}
+      </div>
+      <div class="rx-watch">
+        <b>要小心的地方</b>
+        ${esc(p.growth.watch)}
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-h"><span class="block-no">06</span><span class="block-t">九种生命数字全览</span></div>
+      <div class="nine">${nine}</div>
+      <p class="p" style="margin-top:16px;font-size:13px;color:#9AA3BC">
+        每一种数字都没有好坏，只有不同的着力点。你是 ${r.life} 号，其余八种可能是你身边的人，也可能是你还没长出来的那一面。
+      </p>
+    </section>
+
+    <div class="r-actions">
+      <button class="btn btn-ghost" id="editBtn">修改生日</button>
+      <button class="btn btn-primary" id="restartBtn">重新测算</button>
+      <button class="btn btn-ghost" id="homeBtn">返回首页</button>
+    </div>
+
+    <div class="r-note">
+      <b>说明</b>：生命数字源自西方数字命理（Numerology）的通俗玩法，本页为原创趣味自评，
+      不具科学依据，<b>不构成性格诊断、心理评估或任何命运预测</b>。
+      结果完全由你输入的生日计算得出，没有任何随机成分；同一天生日的人，结果一定相同。
+      <br>所有计算都在你的浏览器本地完成，不收集、不上传任何信息。
+    </div>
+  `;
+
+  $("resultBody").innerHTML = html;
+
+  $("editBtn").onclick = ()=>{ autoNext = true; step = 0; renderStep(); showPage("page-quiz"); };
+  $("restartBtn").onclick = ()=>{
+    ANSWERS.year=null; ANSWERS.month=null; ANSWERS.day=null; ANSWERS.focus=null;
+    autoNext = true; step = 0; renderStep(); showPage("page-quiz");
+    saveProgress();
+    toast("已清空，重新填一次生日就好");
+  };
+  $("homeBtn").onclick = ()=>{ refreshStartBtn(); showPage("page-home"); };
+}
+
+function calculateAndShow(){
+  renderResult();
+  showPage("page-result");
+}
+
+/* ============================================================
+   事件与初始化
+   ============================================================ */
+function refreshStartBtn(){
+  const complete = ANSWERS.year!==null && ANSWERS.month!==null && ANSWERS.day!==null && ANSWERS.focus!==null;
+  const hasProgress = ANSWERS.year!==null || ANSWERS.month!==null || ANSWERS.day!==null;
+  $("startBtn").textContent = complete ? "查看我的结果 →" : (hasProgress ? "继续测算 →" : "开始测算 →");
+  $("ctaHint").textContent = complete
+    ? "你填的生日还在，点一下直接看结果"
+    : (hasProgress ? "你的进度已经保留，点一下接着填"
+    : "全程不收集任何个人信息，所有计算都在你的浏览器里完成");
+}
+
+$("startBtn").onclick = ()=>{
+  autoNext = true;
+  if(ANSWERS.year!==null && ANSWERS.month!==null && ANSWERS.day!==null && ANSWERS.focus!==null){
+    calculateAndShow();
+    return;
+  }
+  if(ANSWERS.year===null && ANSWERS.month===null && ANSWERS.day===null){
+    step = 0;
+  }else{
+    if(ANSWERS.year===null) step = 0;
+    else if(ANSWERS.month===null) step = 1;
+    else if(ANSWERS.day===null) step = 2;
+    else step = 3;
+  }
+  renderStep();
+  showPage("page-quiz");
+};
+$("quitBtn").onclick = ()=>{ refreshStartBtn(); showPage("page-home"); };
+$("prevBtn").onclick = ()=>{ if(step===0){ refreshStartBtn(); showPage("page-home"); } else goPrev(); };
+$("nextBtn").onclick = goNext;
+
+document.addEventListener("keydown", e=>{
+  if(!$("page-quiz").classList.contains("active")) return;
+  if(e.key==="Enter" && e.target.tagName!=="INPUT"){ e.preventDefault(); goNext(); }
+});
+
+$("heroArt").innerHTML = discSVG();
+loadProgress();
+refreshStartBtn();
+</script>
+</body>
+</html>
